@@ -1,22 +1,17 @@
-# NOVA — Smart Inspiration Platform
+# NOVA — المبرمج سيف ميديا
 
-Flutter Android app starter with a polished RTL-first Arabic UI, local-first features and an admin panel.
+مشروع Flutter لمنصة إلهام مرئية مع واجهة عربية RTL، وضع داكن/فاتح، تصنيفات، حفظ ولوحات، ولوحة إدارة محلية.
 
-## Included and working locally
-- Arabic UI / RTL, theme toggle
-- Explore/search and category filters
-- Inspiration cards (sample items are explicitly seeded demo content)
-- Save/like and local boards
-- Create posts using an image URL
-- Local admin panel (PIN configurable in code) for categories, app display settings, demo post management, and update notice
-- Local persistent storage with SharedPreferences
-- GitHub Actions APK build workflow
+## البناء عبر GitHub Actions
+1. ارفع محتويات هذا المشروع إلى جذر مستودع GitHub.
+2. افتح Actions ثم شغّل `Build NOVA APK` أو ادفع commit جديداً.
+3. نزّل Artifact باسم `NOVA-release-apk`.
 
-## Important scope note
-This starter is **local-first**, not yet a production multi-user service. Accounts, cloud storage, live cross-device boards, real push notifications, server analytics, scheduled publishing, secure server-side admin roles, and a true backend API require a Supabase/Firebase project and credentials. The current admin PIN is local-only and must not be considered secure for production. Dynamic local app settings/content can be changed without rebuilding; code/Android updates still require an APK update.
+## تنزيل الفيديوهات
+توجد صفحة لتنزيل روابط ملفات الفيديو المباشرة العامة (MP4/WebM/MOV) وحفظها عبر منتقي ملفات Android. لا تستخرج روابط من صفحات Pinterest ولا تتجاوز تسجيل الدخول أو DRM؛ استخدم روابط مباشرة مسموحاً بتنزيلها.
 
-## Build
-Push to GitHub, then Actions → Build NOVA APK. The workflow generates Android platform files, builds release APK, and uploads it as an artifact.
+## لوحة الإدارة
+رمز محلي افتراضي: `2468` — غيّره في `lib/main.dart` قبل النشر. هذه النسخة محلية وليست Backend متعدد المستخدمين.
 
-## Admin
-Open Profile → Admin panel → enter PIN `2468` (change `adminPin` in `lib/main.dart` before release). This is a local demonstration control only.
+## العلامة
+اسم التطبيق: NOVA - سيف ميديا. حقوق التصميم/التطوير: المبرمج سيف ميديا.
