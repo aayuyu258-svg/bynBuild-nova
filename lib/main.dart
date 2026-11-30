@@ -29,7 +29,27 @@ class _NovaAppState extends State<NovaApp> {
  @override Widget build(BuildContext context){final scheme=ColorScheme.fromSeed(seedColor:const Color(0xff6558d3),brightness:dark?Brightness.dark:Brightness.light);return MaterialApp(debugShowCheckedModeBanner:false,theme:ThemeData(colorScheme:scheme,useMaterial3:true,scaffoldBackgroundColor:dark?const Color(0xff111217):const Color(0xfff7f7fa),fontFamily:'Roboto'),home:ready?MainShell(state:this):const Scaffold(body:Center(child:CircularProgressIndicator())));}
 }
 class MainShell extends StatefulWidget {final _NovaAppState state;const MainShell({required this.state});@override State<MainShell> createState()=>_MainShellState();}
-class _MainShellState extends State<MainShell>{int tab=0;@override Widget build(BuildContext context){final s=widget.state;final pages=[ExplorePage(s),SearchPage(s),BoardsPage(s),ProfilePage(s)];return Scaffold(body:pages[tab],bottomNavigationBar:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>tab=v),destinations:const [NavigationDestination(icon:Icon(Icons.explore_outlined),selectedIcon:Icon(Icons.explore),label:'اكتشف'),NavigationDestination(icon:Icon(Icons.search),label:'بحث'),NavigationDestination(icon:Icon(Icons.bookmarks_outlined),selectedIcon:Icon(Icons.bookmarks),label:'لوحات'),NavigationDestination(icon:Icon(Icons.person_outline),selectedIcon:Icon(Icons.person),label:'حساب')]);}}
+class _MainShellState extends State<MainShell> {
+  int tab = 0;
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.state;
+    final pages = [ExplorePage(s), SearchPage(s), BoardsPage(s), ProfilePage(s)];
+    return Scaffold(
+      body: pages[tab],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: tab,
+        onDestinationSelected: (v) => setState(() => tab = v),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'اكتشف'),
+          NavigationDestination(icon: Icon(Icons.search), label: 'بحث'),
+          NavigationDestination(icon: Icon(Icons.bookmarks_outlined), selectedIcon: Icon(Icons.bookmarks), label: 'لوحات'),
+          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'حساب'),
+        ],
+      ),
+    );
+  }
+}
 
 class ExplorePage extends StatefulWidget{final _NovaAppState s;const ExplorePage(this.s);@override State<ExplorePage> createState()=>_ExplorePageState();}
 class _ExplorePageState extends State<ExplorePage>{String cat='الكل';@override Widget build(BuildContext context){final s=widget.s;final filtered=s.posts.where((p)=>cat=='الكل'||p['cat']==cat).toList();return SafeArea(child:CustomScrollView(slivers:[SliverToBoxAdapter(child:Padding(padding:const EdgeInsets.fromLTRB(18,18,18,10),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[const Text('NOVA',style:TextStyle(fontWeight:FontWeight.w900,fontSize:27,letterSpacing:2)),const Spacer(),IconButton(onPressed:()=>setState(()=>s.dark=!s.dark),icon:Icon(s.dark?Icons.light_mode_outlined:Icons.dark_mode_outlined))]),const Text('مساحة أفكارك، بشكل أجمل',style:TextStyle(fontSize:18,fontWeight:FontWeight.w700)),const SizedBox(height:12),if(s.announcement.isNotEmpty)Container(width:double.infinity,padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Theme.of(context).colorScheme.primaryContainer,borderRadius:BorderRadius.circular(14)),child:Text(s.announcement)),SizedBox(height:42,child:ListView(scrollDirection:Axis.horizontal,children:s.categories.map((c)=>Padding(padding:const EdgeInsets.only(left:7),child:ChoiceChip(label:Text(c),selected:cat==c,onSelected:(_)=>setState(()=>cat=c)))).toList())),const SizedBox(height:8)]))),SliverPadding(padding:const EdgeInsets.symmetric(horizontal:12),sliver:SliverMasonryGrid.count(crossAxisCount:2,mainAxisSpacing:10,crossAxisSpacing:10,childCount:filtered.length, itemBuilder:(context,i)=>PostCard(s: s,post:filtered[i])))]));}}
